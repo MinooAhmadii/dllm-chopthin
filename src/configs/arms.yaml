@@ -1,0 +1,102 @@
+# The five arms of the paper. Values copied from the `config` block of the actual
+# run records, not transcribed from job scripts, so they are what really ran.
+#
+# Common to every arm (LLaDA-1.5, L=256):
+#   gen_length 256, steps 8, block_length 32, threshold 0.9, temperature 1.0,
+#   eta 5.82842712474619 (= 3 + sqrt(8)), ess_threshold 0.5 (gate at N/2),
+#   base_seed 1234, rng_mode per_particle, use_kv_cache true, force_resample false,
+#   alpha 1.0
+#
+# The arms differ in exactly three fields: resampler, deficit_cap, prm_guided.
+
+common: &common
+  model_path: GSAI-ML/LLaDA-1.5
+  gen_length: 256
+  steps: 8
+  block_length: 32
+  threshold: 0.9
+  temperature: 1.0
+  eta: 5.82842712474619      # 3 + sqrt(8): the ESS floor is then exactly N/2
+  ess_threshold: 0.5
+  base_seed: 1234
+  rng_mode: per_particle
+  use_kv_cache: true
+  force_resample: false
+  alpha: 1.0
+  use_smc_v2: true
+
+arms:
+
+  # ---- self-rewarded (decoder confidence in the weight) ----
+
+  srsmc:
+    <<: *common
+    description: SR-SMC as published. Multinomial resampling, weights reset to 1/N.
+    role: baseline
+    num_particles: 16
+    chunk_size: 2
+    resampler: multinomial
+    deficit_cap: null
+    prm_guided: false
+
+  chopcap:
+    <<: *common
+    description: Chopthin resampling with the deficit cap. Unequal weights carried forward.
+    role: ours
+    num_particles: 16
+    chunk_size: 2
+    resampler: chopthin
+    deficit_cap: 2.7726        # kappa; must exceed kappa* = ln(3 + sqrt(8)) ~ 1.7627
+    prm_guided: false
+
+  # ---- externally rewarded (Qwen2.5-Math-PRM-7B in the weight) ----
+
+  multprm:
+    <<: *common
+    description: Multinomial resampling with the PRM inside the weight.
+    role: baseline
+    num_particles: 16
+    chunk_size: 2
+    resampler: multinomial
+    deficit_cap: null
+    prm_guided: true
+    prm_beta: 1.0
+    prm_weight_form: absolute
+
+  chopprm:
+    <<: *common
+    description: Chopthin plus cap with the PRM inside the weight.
+    role: ours
+    num_particles: 16
+    chunk_size: 2
+    resampler: chopthin
+    deficit_cap: 2.7726
+    prm_guided: true
+    prm_beta: 1.0
+    prm_weight_form: absolute
+
+  # ---- matched-compute independence control ----
+
+  rollout:
+    <<: *common
+    description: >
+      16 independent trajectories per problem, no interaction. One particle per run,
+      no resampling, seed 1234 + r for r in 0..15. Same total compute as N=16 SMC.
+    role: control
+    num_particles: 1
+    chunk_size: 1
+    resampler: none
+    deficit_cap: null
+    prm_guided: false
+
+benchmarks:
+  math500:   {n: 500,  sharded: false, fewshot: 4}
+  gsm8k:     {n: 1319, sharded: true,  fewshot: 5, shards: [gsm0, gsm1, gsm2a, gsm2b]}
+  humaneval: {n: 164,  sharded: true,  fewshot: 0, chunk: 25}
+  mbpp:      {n: 482,  sharded: true,  fewshot: 3, chunk: 25}
+
+# Sharded dumps restart doc_id at 0. Global id = offset + local doc_id.
+shard_offsets:
+  gsm8k:     {gsm0: 0, gsm1: 440, gsm2a: 880, gsm2b: 1100}
+  humaneval: shard_index * 25
+  mbpp:      shard_index * 25

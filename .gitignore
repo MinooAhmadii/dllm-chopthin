@@ -1,0 +1,23 @@
+# Raw generation dumps: gigabytes, never committed. Regenerate with scripts/run_arm.sh
+*/records.jsonl
+dumps/
+*_dump/
+*.bak
+*.CORRUPT.*
+
+# Model weights and caches
+hf_cache/
+*.safetensors
+*.bin
+*.pt
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.ipynb_meta
+
+.DS_Store
+.idea/
+.vscode/

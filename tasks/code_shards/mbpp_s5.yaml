@@ -1,0 +1,5 @@
+# NOTE: on the cluster this read the installed lm-eval config by absolute
+# path. Portable form: lm-eval resolves a bare name against its own task dir.
+include: mbpp.yaml
+task: mbpp_s5
+process_docs: !function utils.mbpp_s5

@@ -1,0 +1,12 @@
+# Pinned to what the cluster runs used. transformers in particular: a different
+# version changes generation and results stop being comparable across arms.
+torch>=2.5,<3
+transformers==4.47.1
+accelerate>=0.34
+lm-eval==0.4.12
+math_verify
+sympy>=1.13,<2
+antlr4-python3-runtime==4.11
+datasets
+safetensors
+numpy>=1.24,<3

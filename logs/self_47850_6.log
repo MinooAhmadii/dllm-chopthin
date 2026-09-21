@@ -1,0 +1,3 @@
+### self_47850_6.log
+{'model_path': 'GSAI-ML/LLaDA-1.5', 'gen_length': 256, 'steps': 8, 'block_length': 32, 'use_cache': True, 'threshold': 0.9, 'temperature': 1.0, 'use_smc_v2': True, 'num_particles': 16, 'chunk_size': 2, 'resampler': 'chopthin', 'force_resample': False, 'deficit_cap': 2.7726, 'base_seed': 1234, 'rng_mode': 'per_particle', 'dump_dir': '<DUMPROOT>/l256_dump/chopcap_mbpp', 'show_speed': True}
+Generating...:  96%|█████████▋| 482/500 [9:45:31<21:51, 72.89s/it]

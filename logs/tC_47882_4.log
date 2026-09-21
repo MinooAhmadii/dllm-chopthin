@@ -1,0 +1,5 @@
+### tC_47882_4.log
+TABLE-C chopprm_gsm2b task=gsm8k_s2b res=chopthin cap=2.7726 START 13:29:02
+{'model_path': 'GSAI-ML/LLaDA-1.5', 'gen_length': 256, 'steps': 8, 'block_length': 32, 'use_cache': True, 'threshold': 0.9, 'temperature': 1.0, 'use_smc_v2': True, 'num_particles': 16, 'chunk_size': 2, 'resampler': 'chopthin', 'force_resample': False, 'deficit_cap': 2.7726, 'prm_guided': True, 'prm_beta': 1.0, 'prm_weight_form': 'absolute', 'base_seed': 1234, 'rng_mode': 'per_particle', 'dump_dir': '<DUMPROOT>/tableC_dump/chopprm_gsm2b', 'show_speed': True}
+TABLE-C chopprm_gsm2b END 21:21:46
+Generating...: 100%|██████████| 219/219 [7:52:16<00:00, 129.39s/it]
