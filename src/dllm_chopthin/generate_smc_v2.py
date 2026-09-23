@@ -477,8 +477,16 @@ def generate_smc_v2(model, prompt, *,
         # No particle may trail the block leader by more than deficit_cap nats when the
         # weights are USED. cap = ln(N) puts a hopeless particle at 1/N of the leader
         # instead of e^-20: multinomial keeps it w.p. ~1-(1-1/N)^N ~ 0.4 instead of ~0,
-        # and Chopthin keeps it with probability 1 (it lands above the thinning threshold
-        # a ~ 1/(eta*N)). Bounds the weight ratio to exp(cap) at every gate, so it shrinks
+        # and Chopthin keeps it with probability w/a, NOT 1. Chopthin passes a particle
+        # through untouched only on [a, eta*a/2), a band spanning a ratio of eta/2 = 2.91,
+        # while the cap permits e^cap = N = 16, so a lifted particle usually stays in the
+        # thin branch and is merely raised within it. Measured on GSM8K doc 0, block 0:
+        # w 5.5e-6 -> 0.0314 against the solved a = 0.0412, so survival goes 0.0002 -> 0.76.
+        # (a is solved so expected offspring sum to N; a ~ 1/(eta*N) is off by ~4x here.)
+        # Zero thinning would need cap <= ln(eta/2) = 1.07 while the ESS floor needs
+        # cap > ln(3+sqrt8) = 1.76: disjoint by exactly ln 2, so some loss is structural.
+        # Measured over GSM8K: 0% of resampling events lose no particle, in every arm.
+        # Bounds the weight ratio to exp(cap) at every gate, so it shrinks
         # BOTH factors of the conserved product (gates fired) x (lineages killed per gate).
         # Ionides 2008 (truncated IS); Hesterberg 1995 (defensive IS).
         # The incremental form needs log_w to stay a clean accumulator, so it caps a COPY.
