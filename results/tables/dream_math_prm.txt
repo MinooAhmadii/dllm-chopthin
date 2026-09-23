@@ -1,16 +1,26 @@
 === Dream-7B  MATH-500  external PRM in the weight  (L=256, N=16) -- paired on 500 documents ===
-arm                   confidence   majority   distinct   coverage   lineages   distinct-out   reward-model
-----------------------------------------------------------------------------------------------------------
-Multinomial + PRM         44.00%     48.60%     47.80%     59.00%       2.62          9.40      (pending)
-Chopthin + cap + PRM      40.80%     47.80%     47.00%     62.00%       6.20         11.91      (pending)
+arm                   confidence   majority   distinct   reward-model   coverage   lineages   distinct-out
+-----------------------------------------------------------------------------------------------------------
+Multinomial + PRM         44.00%     54.20%     53.60%         49.20%     59.00%       2.62          9.40
+Chopthin + cap + PRM      40.80%     55.00%     54.60%         48.20%     62.00%       6.20         11.91
 
 Dumps: dream_math_prm_dump/{multprm,chopprm}_d0{0,1,2}, 167+167+166 = 500 each.
 doc_id is global in these dumps (doc_offset), so shards concatenate with no offset table.
 Config: L=256, block 32, 8 steps, threshold 0.9, T=1.0, N=16, ESS<N/2, base_seed 1234
 with per-problem reseed, prm_weight_form=absolute, prm_beta=1.0.
 
-reward-model argmax is the readout Table 1 uses and is still being computed (job 48059).
-It is the deciding column: on LLaDA MATH-500 the method wins there (53.8 -> 55.0) while
-its confidence column falls (48.8 -> 43.6), so the other columns alone do not settle it.
+CORRECTED 2026-09-23. The earlier majority/distinct values (48.60/47.80 and 47.80/47.00)
+counted the EMPTY answer as a vote candidate. 40.4% of Dream's particles emit no \boxed
+(vs 3.5% for LLaDA), so the empty cluster was winning the vote and the numbers understated
+both arms. The paper's Table 2 excludes empty answers (table_prm_full.py); these values now
+use that same convention and are therefore comparable to it. Fixing it flips the ordering:
+Chopthin+cap goes from losing majority and distinct to winning both.
 
-NOT yet in the paper. Placement depends on the reward-model column.
+reward-model argmax computed from l256_dump/bon_scores_tablec.jsonl, arms
+dream_multprm_math / dream_chopprm_math (500 scored records each).
+
+Summary: under external guidance on MATH-500, Dream splits -- Chopthin+cap wins coverage
+(+3.0), majority (+0.8) and distinct (+1.0), and loses confidence (-3.2) and reward-model
+argmax (-1.0). Same signature as LLaDA MATH-500, where confidence also falls.
+
+NOT yet in the paper.
