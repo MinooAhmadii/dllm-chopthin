@@ -1,0 +1,43 @@
+=== Dream-7B  HumanEval / MBPP  selectors  (L=256, N=16, self-confidence guidance) ===
+
+HumanEval -- paired on 164 problems
+arm                 confidence   majority   distinct   coverage   clusters   unparsable
+-----------------------------------------------------------------------------------------
+multinomial             46.34%     45.73%     46.95%     49.39%       1.47        0.0%
+chopthin (no cap)       47.56%     48.17%     49.39%     52.44%       1.70        0.0%
+Chopthin + cap          48.17%     46.95%     47.56%     75.00%       3.90        0.0%
+
+MBPP -- paired on 482 problems
+arm                 confidence   majority   distinct   coverage   clusters   unparsable
+-----------------------------------------------------------------------------------------
+multinomial             60.79%     60.17%     59.75%     62.24%       1.37        0.0%
+chopthin (no cap)       58.09%     57.88%     58.71%     62.86%       1.75        0.4%
+Chopthin + cap          58.09%     55.60%     56.64%     70.75%       3.54        2.0%
+
+Dumps: dream_he_dump/{mult,chop,chopcap}, dream_mbpp_dump/{mult,chop,chopcap}.
+Grading: code_grade_san.json (sanitised, [DONE] stop markers cut -- see code_grade.py).
+No AceCodeRM-7B scores exist for Dream, so the reward-model column is not available.
+
+CLUSTER KEY DIFFERS FROM TABLE 2 -- these are NOT directly comparable to the LLaDA code
+rows in the paper. Table 2 clusters code on the RAW generated text run through canon()
+(postemp/code_ccps.py). That works for LLaDA, whose raw output is almost always parsable,
+but not for Dream: Dream continues into the NEXT few-shot example after finishing, so the
+raw text fails ast.parse for essentially every particle and canon() returns None. Clustering
+Dream on the raw key gives 0.02 to 0.26 clusters per problem and majority scores of 0.0-0.4%,
+which measure the parser, not the selector.
+
+These numbers therefore cluster on the SANITISED program -- the one the grader actually
+executes (sanitize_he / sanitize_mbpp from code_grade.py) -- and then canon(). That is the
+semantically correct key: two particles are the same answer iff they execute as the same
+program. Applying it to LLaDA as well would move three cells in Table 2 (HumanEval SR-SMC
+majority 41.5 -> 42.1 and distinct 40.9 -> 41.5, MBPP Chopthin+cap distinct 41.3 -> 41.1),
+taking the caption tally from 12 highest / 2 equal / 2 lower to 11 / 1 / 4 and breaking the
+claim that every loss falls under the confidence selector. Decision 2026-09-23: keep Table 2
+on the raw key and keep these Dream numbers separate.
+
+Reading: on code Chopthin+cap buys a large coverage gain (HumanEval +25.6, MBPP +8.5 over
+multinomial) that no selector here converts. On HumanEval it wins confidence (+1.8) and
+chopthin-alone is the best on majority and distinct; on MBPP multinomial is best on all
+three selection rules. Code is the weak case for the method on Dream.
+
+NOT in the paper.
