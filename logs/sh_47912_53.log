@@ -1,5 +1,0 @@
-### sh_47912_53.log
-SHARD multprm_mbpp_s19 task=mbpp_s19 res=multinomial cap=None START 23:31:23
-{'model_path': 'GSAI-ML/LLaDA-1.5', 'gen_length': 256, 'steps': 8, 'block_length': 32, 'use_cache': True, 'threshold': 0.9, 'temperature': 1.0, 'use_smc_v2': True, 'num_particles': 16, 'chunk_size': 2, 'resampler': 'multinomial', 'force_resample': False, 'deficit_cap': None, 'prm_guided': True, 'prm_beta': 1.0, 'prm_weight_form': 'absolute', 'base_seed': 1234, 'rng_mode': 'per_particle', 'dump_dir': '<DUMPROOT>/tableC_dump/shards/multprm_mbpp_s19', 'show_speed': True}
-SHARD multprm_mbpp_s19 END 23:40:09 records=7
-Generating...: 100%|██████████| 7/7 [08:19<00:00, 71.29s/it]

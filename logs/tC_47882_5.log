@@ -1,5 +1,0 @@
-### tC_47882_5.log
-TABLE-C multprm_math task=math500 res=multinomial cap=None START 17:47:51
-{'model_path': 'GSAI-ML/LLaDA-1.5', 'gen_length': 256, 'steps': 8, 'block_length': 32, 'use_cache': True, 'threshold': 0.9, 'temperature': 1.0, 'use_smc_v2': True, 'num_particles': 16, 'chunk_size': 2, 'resampler': 'multinomial', 'force_resample': False, 'deficit_cap': None, 'prm_guided': True, 'prm_beta': 1.0, 'prm_weight_form': 'absolute', 'base_seed': 1234, 'rng_mode': 'per_particle', 'dump_dir': '<DUMPROOT>/tableC_dump/multprm_math', 'show_speed': True}
-TABLE-C multprm_math END 13:29:02
-Generating...: 100%|██████████| 500/500 [19:40:36<00:00, 141.67s/it]
