@@ -1,3 +1,0 @@
-### self_47850_0.log
-{'model_path': 'GSAI-ML/LLaDA-1.5', 'gen_length': 256, 'steps': 8, 'block_length': 32, 'use_cache': True, 'threshold': 0.9, 'temperature': 1.0, 'use_smc_v2': True, 'num_particles': 16, 'chunk_size': 2, 'resampler': 'multinomial', 'force_resample': False, 'base_seed': 1234, 'rng_mode': 'per_particle', 'dump_dir': '<DUMPROOT>/l256_dump/srsmc_math', 'show_speed': True}
-Generating...: 100%|██████████| 500/500 [17:31:45<00:00, 126.21s/it]

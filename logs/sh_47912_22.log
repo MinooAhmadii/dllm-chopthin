@@ -1,5 +1,0 @@
-### sh_47912_22.log
-SHARD chopprm_mbpp_s15 task=mbpp_s15 res=chopthin cap=2.7726 START 11:37:02
-{'model_path': 'GSAI-ML/LLaDA-1.5', 'gen_length': 256, 'steps': 8, 'block_length': 32, 'use_cache': True, 'threshold': 0.9, 'temperature': 1.0, 'use_smc_v2': True, 'num_particles': 16, 'chunk_size': 2, 'resampler': 'chopthin', 'force_resample': False, 'deficit_cap': 2.7726, 'prm_guided': True, 'prm_beta': 1.0, 'prm_weight_form': 'absolute', 'base_seed': 1234, 'rng_mode': 'per_particle', 'dump_dir': '<DUMPROOT>/tableC_dump/shards/chopprm_mbpp_s15', 'show_speed': True}
-SHARD chopprm_mbpp_s15 END 12:09:26 records=25
-Generating...: 100%|██████████| 25/25 [31:54<00:00, 76.57s/it]
