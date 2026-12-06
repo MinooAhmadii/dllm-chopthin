@@ -9,6 +9,11 @@ computed numbers, generated from the raw dumps on the cluster.
 | `table_A_self_reward.txt` | MATH-500, GSM8K | SR-SMC, chopthin (no cap), Chopthin+cap | PRM-argmax, best-of-N, coverage, majority, distinct |
 | `table_C_math_prm.txt` | MATH-500 | SR-SMC, Chopthin+cap, Chopthin+cap+PRM | PRM-argmax, coverage, majority, distinct, mean distinct trajectories |
 | `table_A_code.txt` | HumanEval, MBPP | SR-SMC, chopthin (no cap), Chopthin+cap | coverage, best-of-N (own reward), majority, distinct programs |
+| `dream_math_prm.txt` | MATH-500 | Dream-7B: Multinomial+PRM, Chopthin+cap+PRM | confidence, majority, distinct, reward-model argmax, coverage, lineages, distinct outputs |
+| `dream_code_selectors.txt` | HumanEval, MBPP | Dream-7B: multinomial, chopthin (no cap), Chopthin+cap | confidence, majority, distinct, coverage, clusters, unparsable |
+| `dream_selectors_complete.txt` | MATH-500, GSM8K, HumanEval, MBPP | Dream-7B: SR-SMC, Chopthin+floor; on MATH-500 also with the PRM in the weight | confidence, majority, distinct, reward model, coverage |
+
+The three `dream_*` tables are from Dream-7B runs. The Dream generation code is not in this repository.
 
 ## The headline numbers
 

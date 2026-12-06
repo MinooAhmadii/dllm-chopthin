@@ -16,7 +16,7 @@ common: &common
   block_length: 32
   threshold: 0.9
   temperature: 1.0
-  eta: 5.82842712474619      # 3 + sqrt(8): the ESS floor is then exactly N/2
+  eta: 5.82842712474619      # 3 + sqrt(8): the ESS floor tends to N/2 for large N (7.29 at N = 16)
   ess_threshold: 0.5
   base_seed: 1234
   rng_mode: per_particle

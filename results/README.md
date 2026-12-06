@@ -4,14 +4,16 @@ The `.jsonl` files here hold one record per problem and arm, with one score per 
 
 All files come from this project's own runs: LLaDA-1.5, `gen_length=256`, `N=16`, with the arm settings in `../src/configs/arms.yaml`. The arm names in the files carry a benchmark suffix (`_math`, `_gsm`, `_he`, `_mbpp`); `chop_gsm` is Chopthin without the cap.
 
+Every file was written by a scoring pass over finished generations, one RTX A6000 per job, with no generation in the pass. The reward models are Qwen2.5-Math-PRM-7B (`Qwen/Qwen2.5-Math-PRM-7B`) for the math files, AceCodeRM-7B (`TIGER-Lab/AceCodeRM-7B`, a scalar value head read at the last token) for `code_rm_scores.jsonl`, and CodePRM (the `priv-True` LoRA adapter and value head released in `SIMONLQY/CodePRM`, merged into `Qwen/Qwen2.5-Coder-7B-Instruct`) for `code_rm_codeprm.jsonl`.
+
 | File | Records | Arms (records each) | Fields | Scores from | sha256 |
 |---|---|---|---|---|---|
-| `bon_scores_l256_math.jsonl` | 1000 | `srsmc_math`, `chopcap_math` (500) | `arm`, `doc_id`, `gold`, `scores` | Qwen2.5-Math-PRM-7B, TODO (Minoo): confirm | `472f8da85ec4a731…` |
+| `bon_scores_l256_math.jsonl` | 1000 | `srsmc_math`, `chopcap_math` (500) | `arm`, `doc_id`, `gold`, `scores` | Qwen2.5-Math-PRM-7B | `472f8da85ec4a731…` |
 | `bon_scores_tablec.jsonl` | 500 | `chopprm_math` (500) | `arm`, `doc_id`, `gold`, `scores` | Qwen2.5-Math-PRM-7B (readout of `tables/table_C_math_prm.txt`) | `f92317ee1fbbe26e…` |
-| `bon_scores_l256_gsmfull.jsonl` | 2638 | `srsmc_gsm`, `chop_gsm` (1319) | `arm`, `doc_id`, `gold`, `scores` | Qwen2.5-Math-PRM-7B, TODO (Minoo): confirm | `6e1bdb21cb4dab9c…` |
-| `bon_scores_l256_chopgsm.jsonl` | 1319 | `chopcap_gsm` (1319) | `arm`, `doc_id`, `gold`, `scores` | Qwen2.5-Math-PRM-7B, TODO (Minoo): confirm | `3515dcd98ce3e5fe…` |
-| `code_rm_scores.jsonl` | 1292 | `srsmc_he`, `chopcap_he` (164); `srsmc_mbpp`, `chopcap_mbpp` (482) | `arm`, `doc_id`, `scores` | code reward model, TODO (Minoo): name it (AceCodeRM-7B?) | `e79b6315f6a6f9d2…` |
-| `code_rm_codeprm.jsonl` | 1292 | same four arms as above | `model`, `arm`, `doc_id`, `scores`, `scores_mean` | `model: codeprm`, TODO (Minoo): name it | `5a024739435a521c…` |
+| `bon_scores_l256_gsmfull.jsonl` | 2638 | `srsmc_gsm`, `chop_gsm` (1319) | `arm`, `doc_id`, `gold`, `scores` | Qwen2.5-Math-PRM-7B | `6e1bdb21cb4dab9c…` |
+| `bon_scores_l256_chopgsm.jsonl` | 1319 | `chopcap_gsm` (1319) | `arm`, `doc_id`, `gold`, `scores` | Qwen2.5-Math-PRM-7B | `3515dcd98ce3e5fe…` |
+| `code_rm_scores.jsonl` | 1292 | `srsmc_he`, `chopcap_he` (164); `srsmc_mbpp`, `chopcap_mbpp` (482) | `arm`, `doc_id`, `scores` | AceCodeRM-7B | `e79b6315f6a6f9d2…` |
+| `code_rm_codeprm.jsonl` | 1292 | same four arms as above | `model`, `arm`, `doc_id`, `scores`, `scores_mean` | CodePRM; `scores` is the value at the last token, `scores_mean` the mean over the response tokens | `5a024739435a521c…` |
 
 ## Source and license
 
