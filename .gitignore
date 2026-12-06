@@ -5,6 +5,10 @@ dumps/
 *.bak
 *.CORRUPT.*
 
+# Links to the lm-eval task definitions, created by scripts/run_arm.sh
+tasks/code_shards/humaneval.yaml
+tasks/code_shards/mbpp.yaml
+
 # Model weights and caches
 hf_cache/
 *.safetensors

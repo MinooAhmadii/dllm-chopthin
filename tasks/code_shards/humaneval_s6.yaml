@@ -1,5 +1,5 @@
-# NOTE: on the cluster this read the installed lm-eval config by absolute
-# path. Portable form: lm-eval resolves a bare name against its own task dir.
+# humaneval.yaml is the task definition that ships with lm-eval. lm-eval resolves an
+# include relative to this file, so scripts/run_arm.sh links it into this folder.
 include: humaneval.yaml
 task: humaneval_s6
 process_docs: !function utils.he_s6
