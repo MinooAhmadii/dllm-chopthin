@@ -4,7 +4,7 @@
 > **This repository is private and must stay private until the review concludes.**
 > The paper is under double-blind review. Making this public links the method, the
 > deficit cap and the arms to the authors. Authors, badges, paper link and citation are
-> added after the decision. TODO (Minoo)
+> added after the decision. TODO (author)
 
 <p align="center">
   <img src="figures/lpsmc_fig1.svg" alt="Multinomial vs Chopthin resampling on four particles after block 1" width="900">
@@ -19,7 +19,7 @@ Masked diffusion language models decode a block at a time and never revise a com
 ## Install
 
 ```bash
-git clone https://github.com/MinooAhmadii/dllm-chopthin
+git clone <repository URL>
 cd dllm-chopthin
 uv venv --python 3.11 && source .venv/bin/activate
 uv pip install -r requirements.txt
@@ -83,10 +83,10 @@ GSM8K, HumanEval and MBPP are generated in shards so an interrupted job costs a 
 
 ## Citation
 
-Added after the review. TODO (Minoo)
+Added after the review. TODO (author)
 
 ## License
 
-No license yet. TODO (Minoo)
+No license yet. TODO (author)
 
 Third-party code: `generate.py`, `generate_smc.py`, `sanitize.py`, `postprocess_code.py` and `model/` are unmodified files from the Self-Rewarding SMC repository ([Algolzw/self-rewarding-smc](https://github.com/Algolzw/self-rewarding-smc), MIT), and `eval_llada.py` is modified from it; the commit and the license text are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). All of these except `generate_smc.py` carry NVIDIA Apache-2.0 headers that name the LLaDA ([ML-GSAI/LLaDA](https://github.com/ML-GSAI/LLaDA)) and Dream ([HKUNLP/Dream](https://github.com/HKUNLP/Dream)) repositories as their origin. The task files in `tasks/` import helpers from `lm-evaluation-harness`. Chopthin follows Gandy & Lau, "The chopthin algorithm for resampling", IEEE Transactions on Signal Processing, 2016 (arXiv:1502.07532).

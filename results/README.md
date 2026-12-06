@@ -17,7 +17,7 @@ Every file was written by a scoring pass over finished generations, one RTX A600
 
 ## Source and license
 
-- **Scores.** Produced by this project's runs; no third-party data. License: the repository's license, TODO (Minoo).
+- **Scores.** Produced by this project's runs; no third-party data. License: the repository's license, TODO (author).
 - **`gold` field (math files only).** The reference answer of each problem as stored by `lm-eval` 0.4.12: MATH-500 from `HuggingFaceH4/MATH-500` (the 500-problem subset of MATH by Lightman et al., 2023; MATH by Hendrycks et al., 2021, MIT), GSM8K from the `openai/gsm8k` test split (Cobbe et al., 2021, MIT). Some MATH-500 golds carry the normalizer corruption described in the main README.
 - **Code files.** Scores only; no problem text, tests or programs.
 
