@@ -28,8 +28,8 @@ SMC decoding for masked diffusion LLMs runs N partial generations in parallel, w
 ## Install
 
 ```bash
-git clone https://github.com/MinooAhmadii/dllm-chopthin
-cd dllm-chopthin
+git clone https://github.com/MinooAhmadii/keep-the-lineages-alive
+cd keep-the-lineages-alive
 pip install -r requirements.txt
 ```
 
