@@ -448,7 +448,7 @@ def generate_smc_v2(model, prompt, *,
         # The block is fully committed here. Replace the self-reward weight with a process
         # reward model's belief about each particle's committed prefix. The self-reward
         # measures AUC 0.48 against correctness (chance); a PRM on the committed prefix
-        # measures 0.74 at 25% of the way through and 0.83 at 50% (job 47695).
+        # measures 0.74 at 25% of the way through and 0.83 at 50%.
         # log_w = beta * logit(p) keeps the weight on a log scale, so the deficit cap and the
         # ESS computation below are untouched. Scores are clamped so a saturated PRM cannot
         # produce an infinite weight. prm_fn=None leaves every existing path bitwise unchanged.

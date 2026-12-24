@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Keep the Lineages Alive: Diversity-Preserving Resampling for Diffusion LLM Decoding"
+type: software
+authors:
+  - family-names: Ahmadi
+    given-names: Minoo
+  - family-names: Azizi
+    given-names: Seyedarmin
+  - family-names: Kamal
+    given-names: Mehdi
+  - family-names: Pedram
+    given-names: Massoud
+repository-code: "https://github.com/MinooAhmadii/dllm-chopthin"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Keep the Lineages Alive: Diversity-Preserving Resampling for Diffusion LLM Decoding"
+  authors:
+    - family-names: Ahmadi
+      given-names: Minoo
+    - family-names: Azizi
+      given-names: Seyedarmin
+    - family-names: Kamal
+      given-names: Mehdi
+    - family-names: Pedram
+      given-names: Massoud
+  collection-title: "International Conference on Learning Representations (ICLR)"
+  year: 2027

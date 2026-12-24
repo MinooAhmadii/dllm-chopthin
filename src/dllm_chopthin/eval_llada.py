@@ -330,28 +330,26 @@ class LLaDAEvalHarness(LM):
     PRM_SYS = "Please reason step by step, and put your final answer within \\boxed{}."
 
     def _load_prm(self):
-        """Load Qwen2.5-Math-PRM-7B once, from the read-only shared snapshot."""
+        """Load Qwen2.5-Math-PRM-7B once, from PRM_PATH if set, else from the Hugging Face Hub."""
         if self._prm_md is not None:
             return
-        import glob as _g
         import torch as _t
         from transformers import AutoModel as _AM, AutoTokenizer as _AT
-        snap = sorted(_g.glob("/models/models--Qwen--Qwen2.5-Math-PRM-7B/snapshots/*/"))
-        assert snap, "PRM snapshot not found under /models"
-        self._prm_tk = _AT.from_pretrained(snap[0], trust_remote_code=True)
+        prm_path = os.environ.get("PRM_PATH", "Qwen/Qwen2.5-Math-PRM-7B")
+        self._prm_tk = _AT.from_pretrained(prm_path, trust_remote_code=True)
         # Put the PRM on a SECOND GPU when one is available. LLaDA-8B and the 7B PRM together
         # are ~31 GB of weights, which left only 2.8 GB for activations on a 48 GB card and
-        # OOM'd on the float64 log_softmax at problem 4 (job 47697). Co-locating is not safe.
+        # ran out of memory on the float64 log_softmax. Co-locating is not safe.
         _ngpu = _t.cuda.device_count()
         _prm_dev = "cuda:1" if _ngpu > 1 else self.device
-        self._prm_md = _AM.from_pretrained(snap[0], device_map=_prm_dev,
+        self._prm_md = _AM.from_pretrained(prm_path, device_map=_prm_dev,
                                            torch_dtype=_t.bfloat16,
                                            trust_remote_code=True).eval()
         self._prm_dev = _prm_dev
         ids = self._prm_tk.encode("<extra_0>")
         assert len(ids) == 1, "<extra_0> did not encode to one token: %r" % ids
         self._prm_sep = ids[0]
-        print("[PRM] loaded from %s onto %s (%d GPUs visible)" % (snap[0], _prm_dev, _ngpu), flush=True)
+        print("[PRM] loaded from %s onto %s (%d GPUs visible)" % (prm_path, _prm_dev, _ngpu), flush=True)
 
     # (start marker, stop markers) per prompt family. The start marker is split on its LAST
     # occurrence so only the final shot -- the actual question -- survives.

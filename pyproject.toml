@@ -1,7 +1,8 @@
 [project]
 name = "dllm-chopthin"
 version = "0.1.0"
-description = "Diversity-preserving resampling for masked diffusion language-model SMC decoding: Chopthin plus a deficit cap, with and without an external process reward model"
+description = "Lineage-preserving SMC (LP-SMC) for masked diffusion language models: Chopthin resampling with an input weight floor"
+license = { text = "MIT" }
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
