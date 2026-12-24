@@ -7,7 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="https://openreview.net/forum?id=mhJjOeX7oY"><img src="https://img.shields.io/badge/Paper-OpenReview-b31b1b" alt="Paper on OpenReview"></a>
+  <a href="https://openreview.net/forum?id=mhJjOeX7oY"><img src="https://img.shields.io/badge/Paper-OpenReview-8c1b13" alt="Paper on OpenReview"></a>
+  <a href="https://arxiv.org/abs/2610.25932"><img src="https://img.shields.io/badge/arXiv-2610.25932-b31b1b" alt="arXiv 2610.25932"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2e7d32" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/Python-3.10+-3776ab" alt="Python 3.10+">
 </p>
